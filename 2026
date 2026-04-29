@@ -125,14 +125,14 @@
 
         <div class="mt-12 text-center text-[10px] text-gray-400 uppercase tracking-widest">
             Persona Research & Consulting &copy; 2026<br>
-            Akses Berakhir: 1 Januari 2026
+            Akses Berakhir: 1 Januari 2027
         </div>
     </div>
 
     <script>
         const CONFIG = {
             pass: "persona05",
-            expiry: "2026-01-01",
+            expiry: "2027-01-01",
             maxDevices: 3
         };
 
