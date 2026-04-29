@@ -124,7 +124,7 @@
         </div>
 
         <div class="mt-12 text-center text-[10px] text-gray-400 uppercase tracking-widest">
-            Persona Research & Consulting &copy; 2026<br>
+            Persona Research & Consulting &copy; 2026-2027<br>
             Akses Berakhir: 1 Januari 2027
         </div>
     </div>
@@ -136,7 +136,6 @@
             maxDevices: 3
         };
 
-        // Anti Right Click & Copy
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('keydown', e => {
             if (e.ctrlKey && (e.key === 'u' || e.key === 'c' || e.key === 's' || e.key === 'i')) e.preventDefault();
@@ -148,26 +147,23 @@
             const expDate = new Date(CONFIG.expiry);
             const err = document.getElementById('error-msg');
 
-            // Check Expiry
             if (now > expDate) {
                 err.innerText = "Masa aktif latihan telah berakhir (Expired).";
                 err.classList.remove('hidden');
                 return;
             }
 
-            // Check Password
             if (input === CONFIG.pass) {
-                // Device Limit Logic (Simple)
-                let devices = localStorage.getItem('device_count') || 0;
-                if (!localStorage.getItem('is_registered') && devices >= CONFIG.maxDevices) {
+                let devices = localStorage.getItem('device_count_verbal') || 0;
+                if (!localStorage.getItem('is_registered_verbal') && devices >= CONFIG.maxDevices) {
                     err.innerText = "Batas maksimal perangkat tercapai.";
                     err.classList.remove('hidden');
                     return;
                 }
                 
-                if (!localStorage.getItem('is_registered')) {
-                    localStorage.setItem('is_registered', 'true');
-                    localStorage.setItem('device_count', parseInt(devices) + 1);
+                if (!localStorage.getItem('is_registered_verbal')) {
+                    localStorage.setItem('is_registered_verbal', 'true');
+                    localStorage.setItem('device_count_verbal', parseInt(devices) + 1);
                 }
 
                 document.getElementById('auth-screen').classList.add('hidden');
@@ -181,14 +177,6 @@
         function openTest(url) {
             window.location.href = url;
         }
-
-        // Auto-check if already logged in
-        window.onload = () => {
-            if (sessionStorage.getItem('auth_valid')) {
-                document.getElementById('auth-screen').classList.add('hidden');
-                document.getElementById('menu-screen').classList.remove('hidden');
-            }
-        };
     </script>
 </body>
 </html>
